@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRITICAL WARNING</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            overflow: hidden;
+            user-select: none;
+        }
+        .warning {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+            font-size: 24px;
+        }
+        .matrix-text {
+            font-size: 16px;
+            line-height: 1.5;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="warning">⚠️ CRITICAL SYSTEM MALFUNCTION ⚠️</div>
+    <div id="console" class="matrix-text"></div>
+
+    <script>
+        const messages = [
+            "CONNECTING TO LOCAL HOST...",
+            "BYPASSING SECURITY PROTOCOLS...",
+            "EXTRACTING TEMPORARY DATA...",
+            "SYSTEM OVERLOAD INTENSIFYING...",
+            "ERROR 404: REALITY NOT FOUND."
+        ];
+
+        const consoleDiv = document.getElementById('console');
+
+        // স্ক্রিনে অনবরত লেখা দেখানোর ফাংশন
+        setInterval(() => {
+            if (Math.random() < 0.1) {
+                consoleDiv.innerHTML += `<br><br><strong>[!!] ${messages[Math.floor(Math.random() * messages.length)]}</strong><br><br>`;
+            } else {
+                consoleDiv.innerHTML += Math.random() > 0.5 ? "1 " : "0 ";
+            }
+            window.scrollTo(0, document.body.scrollHeight);
+        }, 50);
+
+        // ইউজার যদি ট্যাব বন্ধ করার চেষ্টা করে তবে ওয়ার্নিং দেখাবে
+        window.onbeforeunload = function() {
+            return "Are you sure you want to leave?";
+        };
+    </script>
+</body>
+  </html>
